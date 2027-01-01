@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #081526;
+  --color-navy-900: #0B1E36;
+  --color-navy-800: #123159;
+  --color-navy: #184078;
+  --color-navy-600: #23559B;
+  --color-navy-100: #E6EDF6;
+  --color-navy-50: #F2F6FB;
+
+  --color-green-700: #246722;
+  --color-green-600: #2E7D2B;
+  --color-green: #48A040;
+  --color-green-400: #5FB956;
+  --color-green-100: #E7F4E6;
+  --color-green-50: #F2FAF1;
+
+  --color-surface: #FFFFFF;
+  --color-canvas: #F6F7F9;
+  --color-ink: #0E1E33;
+  --color-ink-muted: #4A5B72;
+  --color-line: #DFE5EE;
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  caret-color: var(--color-navy);
+}
+
+/* Custom architectural scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edf1f6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b5c3d6;
+  border-radius: 999px;
+  border: 2px solid #edf1f6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #184078;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.028em;
+}
+
+.font-display-wide {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 120;
+  letter-spacing: -0.032em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle horizontal scrollbar hide for category strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus ring tailored to Sri Carz Navy */
+:focus-visible {
+  outline: 2px solid #184078;
+  outline-offset: 2px;
+}
+
+/* Custom range slider for EMI calculator */
+input[type="range"].sc-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].sc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #48a040;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s var(--ease-expo);
+}
+
+input[type="range"].sc-range::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type="range"].sc-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #48a040;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+/* Light-surface slider for modal EMI calculator */
+input[type="range"].sc-range-light {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #dce4ef;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].sc-range-light::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #184078;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 6px rgba(14, 30, 51, 0.28);
+}
+
+input[type="range"].sc-range-light::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #184078;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 6px rgba(14, 30, 51, 0.28);
+  cursor: pointer;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Image zoom hover micro-interaction */
+.car-photo {
+  transition: transform 0.65s var(--ease-expo);
+}
+.car-card:hover .car-photo {
+  transform: scale(1.045);
+}
+
+/* Subtle diagonal architectural grid for dark navy bands */
+.navy-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0.85;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerIn 0.34s var(--ease-expo) forwards;
+}
+
+.animate-modal-in {
+  animation: modalIn 0.28s var(--ease-expo) forwards;
+}
